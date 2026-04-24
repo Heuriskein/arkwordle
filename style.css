@@ -1,0 +1,259 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --tile-size: 62px;
+  --color-correct: #538d4e;
+  --color-present: #b59f3b;
+  --color-absent: #3a3a3c;
+  --color-border-empty: #3a3a3c;
+  --color-border-tbd: #565758;
+  --color-bg: #121213;
+  --color-text: #ffffff;
+  --color-key-bg: #818384;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: manipulation;
+  overflow-y: auto;
+}
+
+header {
+  text-align: center;
+  padding: 12px 0 4px;
+  border-bottom: 1px solid var(--color-absent);
+  width: 100%;
+  max-width: 500px;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #818384;
+  margin-top: 2px;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #b59f3b;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Message toast */
+.message {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 12px 24px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.message.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Board */
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 16px 0;
+  flex-grow: 1;
+}
+
+.row {
+  display: flex;
+  gap: 5px;
+}
+
+.tile {
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border: 2px solid var(--color-border-empty);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--tile-size) * 0.52);
+  font-weight: 700;
+  text-transform: uppercase;
+  user-select: none;
+  transition: border-color 0.1s;
+}
+
+.tile.tbd {
+  border-color: var(--color-border-tbd);
+  animation: pop 0.1s ease-in-out;
+}
+
+.tile.correct {
+  background: var(--color-correct);
+  border-color: var(--color-correct);
+  color: white;
+}
+
+.tile.present {
+  background: var(--color-present);
+  border-color: var(--color-present);
+  color: white;
+}
+
+.tile.absent {
+  background: var(--color-absent);
+  border-color: var(--color-absent);
+  color: white;
+}
+
+/* Animations */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes flip-in {
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+@keyframes flip-out {
+  0%   { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.tile.flip-in {
+  animation: flip-in 0.25s ease-in forwards;
+}
+
+.tile.flip-out {
+  animation: flip-out 0.25s ease-out forwards;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-4px); }
+  30%, 70% { transform: translateX(4px); }
+}
+
+.row.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 20% { transform: translateY(0); }
+  40%     { transform: translateY(-20px); }
+  50%     { transform: translateY(5px); }
+  60%     { transform: translateY(-10px); }
+  80%     { transform: translateY(2px); }
+  100%    { transform: translateY(0); }
+}
+
+.tile.bounce {
+  animation: bounce 0.6s ease;
+}
+
+/* Keyboard */
+.keyboard {
+  padding: 8px 6px 12px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.keyboard-row button {
+  background: var(--color-key-bg);
+  color: var(--color-text);
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  height: 58px;
+  min-width: 32px;
+  flex: 1;
+  max-width: 44px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyboard-row button.key-wide {
+  max-width: 66px;
+  flex: 1.5;
+  font-size: 0.7rem;
+}
+
+.keyboard-row button.correct {
+  background: var(--color-correct);
+}
+
+.keyboard-row button.present {
+  background: var(--color-present);
+}
+
+.keyboard-row button.absent {
+  background: var(--color-absent);
+}
+
+.spacer-half {
+  flex: 0.5;
+  max-width: 22px;
+}
+
+/* Responsive tile sizing */
+@media (max-width: 420px) {
+  :root { --tile-size: 52px; }
+  header h1 { font-size: 1.6rem; }
+  .keyboard-row button { height: 50px; font-size: 0.78rem; }
+}
+
+/* Adapt tile size for longer words */
+body.len-8  { --tile-size: 52px; }
+body.len-9  { --tile-size: 48px; }
+body.len-10 { --tile-size: 44px; }
+
+@media (max-width: 420px) {
+  body.len-7  { --tile-size: 46px; }
+  body.len-8  { --tile-size: 40px; }
+  body.len-9  { --tile-size: 36px; }
+  body.len-10 { --tile-size: 32px; }
+}
